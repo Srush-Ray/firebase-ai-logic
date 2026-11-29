@@ -24,7 +24,7 @@ export function App() {
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<ExtractedResult | null>(null);
 
-  const [selectedModel] = useState<string>('gemini-2.0-flash');
+  const [selectedModel] = useState<string>('gemini-3.7-flash');
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
   const [history, setHistory] = useState<ExtractedResult[]>(() => {
     try {
@@ -151,8 +151,8 @@ export function App() {
               <button
                 onClick={() => setActiveTab('input')}
                 className={`flex-1 flex items-center justify-center gap-2 rounded-lg py-2 text-xs font-bold transition-all ${activeTab === 'input'
-                    ? 'bg-indigo-600 text-white shadow-md'
-                    : 'text-gray-400 hover:text-white'
+                  ? 'bg-indigo-600 text-white shadow-md'
+                  : 'text-gray-400 hover:text-white'
                   }`}
               >
                 <FileCode className="h-4 w-4" />
@@ -162,8 +162,8 @@ export function App() {
               <button
                 onClick={() => setActiveTab('schema')}
                 className={`flex-1 flex items-center justify-center gap-2 rounded-lg py-2 text-xs font-bold transition-all ${activeTab === 'schema'
-                    ? 'bg-purple-600 text-white shadow-md'
-                    : 'text-gray-400 hover:text-white'
+                  ? 'bg-purple-600 text-white shadow-md'
+                  : 'text-gray-400 hover:text-white'
                   }`}
               >
                 <SlidersHorizontal className="h-4 w-4" />
