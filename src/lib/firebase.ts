@@ -209,7 +209,7 @@ export async function performAiDataExtractionSpark(params: {
   fields: FieldDefinition[];
   modelName?: string;
 }): Promise<{ data: Record<string, any>; isMock: boolean; rawText?: string }> {
-  const { inputText, imageFile, fields, modelName = 'gemini-2.0-flash' } = params;
+  const { inputText, imageFile, fields, modelName = 'gemini-3.7-flash' } = params;
   const apiKeyToUse = envFirebaseConfig.apiKey;
 
   // Check if testing with dummy key or live key
@@ -249,8 +249,8 @@ ${inputText}
       }
 
       // Active model candidates supported on Firebase AI Logic (Gemini Developer API)
-      const requestedModel = (modelName && !modelName.includes('lite') && !modelName.includes('2.5')) ? modelName : 'gemini-2.0-flash';
-      const modelsToTry = Array.from(new Set([requestedModel, 'gemini-2.0-flash', 'gemini-flash-latest', 'gemini-2.0-flash-exp']));
+      const requestedModel = (modelName && !modelName.includes('lite') && !modelName.includes('2.5')) ? modelName : 'gemini-3.8-flash';
+      const modelsToTry = Array.from(new Set([requestedModel, 'gemini-3.8-flash', 'gemini-flash-latest', 'gemini-3.8-flash-exp']));
       let lastError: any = null;
 
       for (const currentModel of modelsToTry) {

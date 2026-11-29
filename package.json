@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "seed:templates": "node scripts/seed-firestore.js",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "prepare": "git config core.hooksPath .githooks || true"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
